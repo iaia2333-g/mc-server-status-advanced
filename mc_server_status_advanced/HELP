@@ -1,0 +1,38 @@
+Minecraftサーバーの詳細情報を取得する高機能スクリプト
+
+positional arguments:
+  address               サーバーアドレス (例: play.hypixel.net, localhost:25565)
+
+options:
+  -h, --help            show this help message and exit
+  --type, -t {java,bedrock}
+                        サーバータイプ (デフォルト: java)
+  --timeout TIMEOUT     タイムアウト時間（秒）(デフォルト: 5)
+  --query, -q           Query情報を取得（Java Editionのみ、server.propertiesで有効化が必要）
+  --ping, -p            Ping値のみを取得
+  --json, -j FILE       結果をJSONファイルに保存
+  --csv, -c FILE        結果をCSVファイルに追記
+  --save-icon, -i [FILE]
+                        サーバーアイコンをPNG画像として保存（Java Editionのみ）
+  --monitor, -m         サーバーを定期的に監視
+  --interval INTERVAL   監視間隔（秒）(デフォルト: 60)
+  --duration DURATION   監視継続時間（秒）
+
+使用例:
+  # 基本的なステータス取得
+  mc_server_status_advanced.py play.hypixel.net
+
+  # Query情報を取得
+  mc_server_status_advanced.py localhost --query
+
+  # JSONファイルに保存
+  mc_server_status_advanced.py example.com --json server_status.json
+
+  # サーバーアイコンを保存
+  mc_server_status_advanced.py play.hypixel.net --save-icon
+
+  # サーバーを定期監視（60秒間隔）
+  mc_server_status_advanced.py localhost --monitor --interval 60
+
+  # Bedrock Editionサーバー
+  mc_server_status_advanced.py example.com:19132 --type bedrock
